@@ -48,15 +48,13 @@ export default defineConfig(({ mode }) => {
       },
     },
     server: {
-      // The app calls /api/...; Vite forwards it to the backend, so the
-      // browser never makes a cross-origin request and CORS can't block it.
+      // The app calls /api/...; Vite forwards it unchanged to the backend (whose
+      // routes also live under /api), so the browser never makes a cross-origin
+      // request and CORS can't block it.
       proxy: {
         '/api': {
           target: backend,
           changeOrigin: true,
-          rewrite: (p) => p.replace(/^\/api/, ''),
-          // The backend scopes the refresh cookie to /auth; in the browser that path is /api/auth.
-          cookiePathRewrite: { '/auth': '/api/auth' },
         },
       },
     },

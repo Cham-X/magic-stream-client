@@ -33,10 +33,10 @@ Open the URL Vite prints (usually http://localhost:5173).
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `VITE_API_BASE_URL` | `/api` | Base URL the app calls. In development keep `/api` so requests go through the Vite proxy. In production, set it to the deployed API's URL, or keep `/api` if the API is served from the same origin. |
-| `BACKEND_URL` | `http://localhost:8080` | Where the dev proxy forwards `/api` requests. Used only by `npm run dev`. |
+| `VITE_API_BASE_URL` | `/api` | Base URL the app calls. In development keep `/api` so requests go through the Vite proxy. In production, set it to the deployed API's URL including `/api`, or keep `/api` if the API is served from the same origin. |
+| `BACKEND_URL` | `http://localhost:8080` | Where the dev proxy forwards `/api` requests (unchanged; the API's routes all live under `/api`). Used only by `npm run dev`. |
 
-Production builds (`npm run build`) read [`.env.production`](.env.production), which points at the deployed API: `https://magic-stream-server.onrender.com`. It holds no secrets, since `VITE_` values end up in the public JavaScript bundle anyway.
+Production builds (`npm run build`) read [`.env.production`](.env.production), which points at the deployed API: `https://magic-stream-server.onrender.com/api`. It holds no secrets, since `VITE_` values end up in the public JavaScript bundle anyway.
 
 `.env` is git-ignored; never commit secrets.
 
@@ -63,7 +63,7 @@ Each page is lazy-loaded, so it downloads on first visit.
 
 ## API endpoints used
 
-All calls go through the shared Axios instance in [`src/lib/api.ts`](src/lib/api.ts).
+All calls go through the shared Axios instance in [`src/lib/api.ts`](src/lib/api.ts). Paths are relative to `VITE_API_BASE_URL`; on the server every route lives under `/api` (e.g. `GET /api/movies`).
 
 | Method | Endpoint | Used for |
 | --- | --- | --- |
@@ -97,7 +97,7 @@ src/
 
 ## Security notes
 
-- **Auth tokens never reach JavaScript.** The API stores them in httpOnly cookies. On a `401`, the client calls `/auth/refresh` once, retries the request, and signs the user out if the refresh fails.
+- **Auth tokens never reach JavaScript.** The API stores them in httpOnly cookies. On a `401`, the client calls `/api/auth/refresh` once, retries the request, and signs the user out if the refresh fails.
 - **CSRF:** every request sends `X-Requested-With: XMLHttpRequest`, which the API requires for state-changing requests.
 - **Content Security Policy:** production builds add a CSP `<meta>` tag (see `vite.config.ts`). It allows scripts and frames only from this site and YouTube, and API calls only to this site and the configured API origin. If you serve videos or images from a new host, update the policy there.
 
