@@ -36,7 +36,7 @@ Open the URL Vite prints (usually http://localhost:5173).
 | `VITE_API_BASE_URL` | `/api` | Base URL the app calls. In development keep `/api` so requests go through the Vite proxy. In production, set it to the deployed API's URL including `/api`, or keep `/api` if the API is served from the same origin. |
 | `BACKEND_URL` | `http://localhost:8080` | Where the dev proxy forwards `/api` requests (unchanged; the API's routes all live under `/api`). Used only by `npm run dev`. |
 
-Production builds (`npm run build`) read [`.env.production`](.env.production), which points at the deployed API: `https://magic-stream-server.onrender.com/api`. It holds no secrets, since `VITE_` values end up in the public JavaScript bundle anyway.
+Production builds (`npm run build`) read [`.env.production`](.env.production), which keeps `VITE_API_BASE_URL=/api`. On Vercel, [`vercel.json`](vercel.json) forwards `/api/*` to the Go API at `https://magic-stream-server.onrender.com/api`, so the browser only talks to this site: no CORS, and the `SameSite=Strict` session cookies stay first-party. If you set `VITE_API_BASE_URL` in the Vercel dashboard, keep it `/api` (or delete it).
 
 `.env` is git-ignored; never commit secrets.
 
@@ -107,4 +107,6 @@ src/
 npm run build
 ```
 
-Upload `dist/` to any static host (Netlify, Vercel, Cloudflare Pages, S3 and so on). Configure the host to fall back to `index.html`, so client-side routes like `/movie/tt0111161` work on refresh. Set `VITE_API_BASE_URL` at build time to point at your deployed API, and add the site's origin to the API's `ALLOWED_ORIGINS`.
+The app is deployed on **Vercel** at https://magic-stream-client.vercel.app. [`vercel.json`](vercel.json) does two things: it forwards `/api/*` to the Render API, and it falls back to `index.html` so client-side routes like `/movie/tt0111161` work on refresh. Pushing to `main` redeploys.
+
+For another static host (Netlify, Cloudflare Pages and so on), upload `dist/`, add the same two rules (proxy `/api/*` to the API, and fall back to `index.html`), and keep `VITE_API_BASE_URL=/api`.
