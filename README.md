@@ -36,7 +36,9 @@ Open the URL Vite prints (usually http://localhost:5173).
 | `VITE_API_BASE_URL` | `/api` | Base URL the app calls. In development keep `/api` so requests go through the Vite proxy. In production, set it to the deployed API's URL, or keep `/api` if the API is served from the same origin. |
 | `BACKEND_URL` | `http://localhost:8080` | Where the dev proxy forwards `/api` requests. Used only by `npm run dev`. |
 
-`.env` is git-ignored; never commit real values.
+Production builds (`npm run build`) read [`.env.production`](.env.production), which points at the deployed API: `https://magic-stream-server.onrender.com`. It holds no secrets, since `VITE_` values end up in the public JavaScript bundle anyway.
+
+`.env` is git-ignored; never commit secrets.
 
 ## Scripts
 
