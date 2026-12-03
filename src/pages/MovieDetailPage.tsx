@@ -45,8 +45,8 @@ export default function MovieDetailPage() {
             className="absolute inset-x-0 -top-24 -z-10 h-[28rem] w-full object-cover opacity-20 blur-3xl"
           />
 
-          <div className="grid gap-8 md:grid-cols-[280px_1fr] lg:gap-12">
-            <div className="mx-auto w-56 space-y-4 md:mx-0 md:w-full">
+          <div className="grid gap-6 sm:gap-8 md:grid-cols-[280px_1fr] lg:gap-12">
+            <div className="mx-auto w-44 space-y-4 sm:w-56 md:mx-0 md:w-full">
               <div className="overflow-hidden rounded-2xl shadow-2xl shadow-black/60 ring-1 ring-white/10">
                 <Poster src={movie.poster_path} alt={`${movie.title} poster`} />
               </div>
@@ -67,7 +67,7 @@ export default function MovieDetailPage() {
                     </Badge>
                   ))}
                 </div>
-                <h1 className="text-4xl font-black tracking-tight sm:text-5xl">{movie.title}</h1>
+                <h1 className="text-3xl font-black tracking-tight text-balance sm:text-5xl">{movie.title}</h1>
                 <p className="font-mono text-xs text-muted-foreground">{movie.imdb_id}</p>
               </div>
 
@@ -82,7 +82,7 @@ export default function MovieDetailPage() {
                     {isAdmin && <UpdateReviewDialog movie={movie} />}
                   </div>
                   {movie.admin_review ? (
-                    <p className="text-lg leading-relaxed text-foreground/90">{movie.admin_review}</p>
+                    <p className="text-base leading-relaxed text-foreground/90 sm:text-lg">{movie.admin_review}</p>
                   ) : (
                     <p className="text-muted-foreground">No review yet.</p>
                   )}

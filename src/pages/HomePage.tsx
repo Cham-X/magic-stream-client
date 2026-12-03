@@ -41,14 +41,14 @@ export default function HomePage() {
   }
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-8 sm:space-y-10">
       {movies.isPending ? (
-        <Skeleton className="h-80 rounded-3xl sm:h-96" />
+        <Skeleton className="h-72 rounded-3xl sm:h-96" />
       ) : (
         featured && <HeroBanner movie={featured} />
       )}
 
-      <section className="space-y-6">
+      <section className="space-y-5 sm:space-y-6">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="text-2xl font-bold tracking-tight">Browse movies</h2>
@@ -57,7 +57,7 @@ export default function HomePage() {
             </p>
           </div>
           <div className="flex gap-2">
-            <div className="relative flex-1 md:w-72">
+            <div className="relative min-w-0 flex-1 md:w-72">
               <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 type="search"
@@ -69,7 +69,7 @@ export default function HomePage() {
               />
             </div>
             <Select value={sort} onValueChange={(v) => setSort(v as SortKey)}>
-              <SelectTrigger className="w-36 data-[size=default]:h-10" aria-label="Sort movies">
+              <SelectTrigger className="w-32 shrink-0 data-[size=default]:h-10 sm:w-36" aria-label="Sort movies">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

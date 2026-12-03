@@ -18,7 +18,7 @@ export function MovieCard({ movie }: { movie: Movie }) {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-90" />
 
-        <RankingBadge ranking={movie.ranking} className="absolute left-3 top-3 bg-black/70 shadow-lg" />
+        <RankingBadge ranking={movie.ranking} className="absolute left-2 top-2 bg-black/70 shadow-lg sm:left-3 sm:top-3" />
 
         <span className="absolute inset-0 grid place-items-center opacity-0 transition duration-300 group-hover:opacity-100">
           <span className="grid size-14 place-items-center rounded-full bg-primary/90 text-primary-foreground shadow-xl shadow-primary/40">
@@ -26,8 +26,8 @@ export function MovieCard({ movie }: { movie: Movie }) {
           </span>
         </span>
 
-        <div className="absolute inset-x-0 bottom-0 space-y-1.5 p-4">
-          <h3 className="line-clamp-2 font-semibold leading-tight text-white">{movie.title}</h3>
+        <div className="absolute inset-x-0 bottom-0 space-y-1 p-3 sm:space-y-1.5 sm:p-4">
+          <h3 className="line-clamp-2 text-sm font-semibold leading-tight text-white sm:text-base">{movie.title}</h3>
           <p className="line-clamp-1 text-xs text-white/70">
             {movie.genre.map((g) => g.genre_name).join(" • ")}
           </p>
